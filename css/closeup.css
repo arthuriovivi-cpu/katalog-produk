@@ -1,0 +1,312 @@
+/* Rincian lampu: dindingnya penuh untuk satu lampu, keterangannya di samping (di HP: di bawah). */
+
+#dekat {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--papan-warna);
+  color: var(--tulisan);
+}
+
+#dekat[open] {
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 34vw);
+}
+
+#dekat::backdrop {
+  background: var(--papan-warna);
+}
+
+.panggung {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.panggung:active {
+  cursor: grabbing;
+}
+
+.panggung:has([data-kind="dinding"]) {
+  cursor: default;
+}
+
+.panggung::after {
+  /* sisi depan papan rak */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bibir, 40px);
+  background: color-mix(in oklab, var(--papan-warna) 86%, var(--cat));
+}
+
+.panggung .tembok {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panggung .badan {
+  z-index: 1;
+}
+
+.foto {
+  display: none;
+}
+
+#dekat article {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  align-content: safe center;
+  padding: 40px 48px;
+  overflow-y: auto;
+}
+
+@media (max-height: 820px) {
+  #dekat article {
+    gap: 14px;
+    align-content: start;
+    padding-block: 28px;
+  }
+}
+
+#dekat .tutup {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--lapis);
+}
+
+#dekat h2 {
+  padding-right: 52px;
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-stretch: 115%;
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Judulnya hanya titik awal untuk pembaca layar, bukan sesuatu yang bisa ditekan. */
+#dekat h2:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#dekat article > .harga {
+  margin-top: -8px;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.catatan {
+  max-width: 38ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.varian {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -6px;
+}
+
+.varian a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+
+.varian a::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--titik);
+  box-shadow: 0 0 0 1.5px var(--garis);
+  transition: scale 0.4s var(--pegas);
+}
+
+.varian a:hover::before {
+  scale: 1.12;
+}
+
+.varian a[aria-current]::before {
+  scale: 0.84;
+  box-shadow:
+    0 0 0 4px var(--papan-warna),
+    0 0 0 7px var(--tulisan);
+}
+
+.coba {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+#sakelar,
+#salin {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+#sakelar {
+  min-width: 128px;
+  background: var(--lapis);
+}
+
+#sakelar[aria-pressed="true"] {
+  background: var(--lampu);
+  color: var(--tinta);
+}
+
+.atur {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 0.9375rem;
+}
+
+.atur input {
+  --jalur: var(--garis);
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.atur-suhu input {
+  --jalur: linear-gradient(90deg, #ffc27a, #ffe6c8 45%, #dfe8ff);
+}
+
+.atur input::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9px;
+  background: var(--jalur);
+}
+
+.atur input::-moz-range-track {
+  height: 10px;
+  border-radius: 9px;
+  background: var(--jalur);
+}
+
+.atur input::-webkit-slider-thumb {
+  margin-top: -8px;
+}
+
+.kamar p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ukur {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  background: var(--lapis);
+}
+
+.ukur button {
+  width: 40px;
+  height: 44px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.ukur output {
+  min-width: 1ch;
+  font-weight: 750;
+  text-align: center;
+}
+
+#butuh {
+  font-weight: 750;
+}
+
+#dekat dl {
+  display: grid;
+  border-top: 1.5px solid var(--garis);
+}
+
+#dekat dl div {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1.5px solid var(--garis);
+}
+
+#dekat dt {
+  color: var(--redup);
+}
+
+#salin {
+  justify-self: start;
+  box-shadow: inset 0 0 0 1.5px var(--garis);
+}
+
+@media (max-width: 799px) {
+  #dekat[open] {
+    grid-template-rows: 44dvh 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  #dekat article {
+    align-content: start;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  #dekat .tutup {
+    position: fixed;
+    z-index: 2;
+    top: 12px;
+    right: 12px;
+    background: var(--papan-warna);
+  }
+
+  #dekat h2 {
+    padding-right: 0;
+  }
+
+  #dekat dl div {
+    grid-template-columns: 112px 1fr;
+  }
+}
+
+/* Lampu di rak membesar jadi lampu di rincian. */
+::view-transition-group(lampu) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.26s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

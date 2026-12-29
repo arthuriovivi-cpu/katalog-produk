@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id" data-suasana="malam">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Byar, katalog lampu</title>
+    <meta
+      name="description"
+      content="Katalog 60 lampu yang filternya bekerja seperti sakelar: yang tidak cocok langsung padam di dinding."
+    />
+    <meta name="theme-color" content="#8a2b6b" />
+    <meta property="og:title" content="Byar, katalog lampu" />
+    <meta
+      property="og:description"
+      content="Saring, urutkan, dan coba 60 lampu di dinding warnamu. Cahayanya dihitung sungguhan."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arthuriovivi-cpu.github.io/katalog-produk/" />
+    <meta
+      property="og:image"
+      content="https://arthuriovivi-cpu.github.io/katalog-produk/docs/bagikan.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/rack.css" />
+    <link rel="stylesheet" href="css/desk.css" />
+    <link rel="stylesheet" href="css/closeup.css" />
+    <link rel="modulepreload" href="js/catalog/products.js" />
+    <link rel="modulepreload" href="js/ui/rack.js" />
+    <link rel="modulepreload" href="js/light/lamp.js" />
+    <link rel="modulepreload" href="js/light/models.js" />
+    <link rel="modulepreload" href="js/light/mesh.js" />
+    <link rel="modulepreload" href="js/light/lamp-painter.js" />
+    <link rel="modulepreload" href="js/light/wall-painter.js" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="lewati" href="#meja">Lewati ke saringan</a>
+    <svg class="ikon" aria-hidden="true">
+      <symbol id="i-gantung" viewBox="0 0 24 24">
+        <path d="M12 2.5V8M3.8 16.5a8.2 8.5 0 0 1 16.4 0z" />
+        <path class="sinar" d="M9.2 19.2a2.9 2.4 0 0 0 5.6 0z" />
+      </symbol>
+      <symbol id="i-meja" viewBox="0 0 24 24">
+        <path d="M8.2 3.5h7.6l3.4 8.6H4.8zM12 15.2v5M7.8 20.5h8.4" />
+        <path class="sinar" d="M10 14h4" />
+      </symbol>
+      <symbol id="i-lantai" viewBox="0 0 24 24">
+        <path d="M5 21.5h6M8 21.5V8a5 5 0 0 1 9.6-2" />
+        <path d="M13.6 11.2a4.2 4.4 0 0 1 8 0z" />
+        <path class="sinar" d="M16.2 13.6h2.8" />
+      </symbol>
+      <symbol id="i-dinding" viewBox="0 0 24 24">
+        <path d="M4 3v18M4 7.2a5 5 0 0 1 5 0v9.6a5 5 0 0 1-5 0" />
+        <path class="sinar" d="M13 12h3.6M12.4 7.4l2.8-1.8M12.4 16.6l2.8 1.8" />
+      </symbol>
+      <symbol id="i-cari" viewBox="0 0 24 24">
+        <path d="M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l5 5" />
+      </symbol>
+      <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" /></symbol>
+      <symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" /></symbol>
+      <symbol id="i-saring" viewBox="0 0 24 24">
+        <path
+          d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7M14 4.8a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4M10 13.8a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4"
+        />
+      </symbol>
+      <symbol id="i-tutup" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <div id="toko">
+      <canvas id="tembok" aria-hidden="true"></canvas>
+
+      <header id="kepala">
+        <h1>
+          <span class="sr">Byar, katalog lampu</span>
+          <span id="byar" aria-hidden="true"><span id="kata">Pet</span>.</span>
+        </h1>
+        <div id="jumlah">
+          <p id="hitungan" role="status"></p>
+          <button type="button" class="semua" hidden>
+            <span class="lebar">Nyalakan semua</span><span class="sempit">Semua</span>
+          </button>
+        </div>
+        <form id="alat" role="search">
+          <label class="cari">
+            <span class="sr">Cari lampu</span>
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-cari" /></svg>
+            <input
+              id="cari"
+              type="search"
+              placeholder="Cari lampu"
+              autocomplete="off"
+              maxlength="60"
+            />
+          </label>
+          <label class="urut"
+            ><span>Urutkan</span>
+            <select id="urut"></select
+          ></label>
+          <fieldset id="cat">
+            <legend>Cat dinding</legend>
+          </fieldset>
+        </form>
+        <button id="tali" type="button" aria-label="Ganti ke siang">
+          <span aria-hidden="true">Siang</span>
+          <svg viewBox="-60 0 120 190" width="120" height="190" aria-hidden="true">
+            <path fill="none" />
+            <g>
+              <rect x="-2.5" y="-3" width="5" height="9" rx="2" />
+              <circle cy="15" r="11" />
+            </g>
+          </svg>
+        </button>
+      </header>
+
+      <main>
+        <section id="kosong" hidden>
+          <h2></h2>
+          <p>Pilihannya terlalu sempit. Longgarkan salah satu:</p>
+          <ul></ul>
+          <button type="button" class="semua utama">Nyalakan semua</button>
+        </section>
+        <h2 class="sr">Lampu</h2>
+        <ol id="rak"></ol>
+      </main>
+      <nav id="untaian" aria-label="Halaman"></nav>
+      <footer id="jujur">
+        Semua lampu dan harganya karangan.
+        <a href="https://github.com/arthuriovivi-cpu/katalog-produk">Lihat kodenya di GitHub</a>
+      </footer>
+      <noscript
+        ><p class="tanpa-js">Katalog ini butuh JavaScript untuk menyalakan lampunya.</p></noscript
+      >
+    </div>
+
+    <form id="meja" aria-label="Saring lampu">
+      <fieldset id="jenis" class="bagian">
+        <legend>Jenis</legend>
+      </fieldset>
+      <button id="buka-meja" type="button" aria-expanded="false" aria-controls="laci">
+        <svg width="28" height="28" aria-hidden="true"><use href="#i-saring" /></svg>
+        <span class="sempit">Saring</span><span class="lebar">Lainnya</span
+        ><b id="jumlah-saring"></b>
+      </button>
+      <div id="laci">
+        <fieldset id="cahaya" class="bagian"><legend>Warna cahaya</legend></fieldset>
+        <fieldset id="harga" class="bagian"><legend>Harga</legend></fieldset>
+        <fieldset id="warna" class="bagian"><legend>Warna lampu</legend></fieldset>
+        <fieldset id="bahan" class="bagian lanjut"><legend>Bahan</legend></fieldset>
+        <fieldset id="terang" class="bagian lanjut"><legend>Terang</legend></fieldset>
+        <fieldset id="fitur" class="bagian lanjut"><legend>Fitur</legend></fieldset>
+      </div>
+      <div id="ujung">
+        <button type="button" class="semua" hidden>Nyalakan semua</button>
+        <button type="button" id="selesai" class="utama"></button>
+      </div>
+    </form>
+
+    <dialog id="dekat" aria-labelledby="dekat-nama">
+      <div class="panggung">
+        <canvas class="tembok" aria-hidden="true"></canvas>
+        <canvas class="badan" aria-hidden="true"></canvas>
+        <img class="foto" alt="" />
+      </div>
+      <article>
+        <button type="button" class="tutup" aria-label="Tutup">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-tutup" /></svg>
+        </button>
+        <h2 id="dekat-nama" tabindex="-1" autofocus></h2>
+        <p class="harga"></p>
+        <p class="catatan"></p>
+        <div class="varian" role="group" aria-label="Pilihan lain dengan bentuk ini"></div>
+        <div class="coba">
+          <button type="button" id="sakelar" aria-pressed="true"></button>
+          <label class="atur atur-redup">
+            Redupkan <output id="nilai-redup"></output>
+            <input id="redup" type="range" min="8" max="100" value="100" />
+          </label>
+          <label class="atur atur-suhu">
+            Warna cahaya <output id="nilai-suhu"></output>
+            <input id="suhu" type="range" min="2700" max="6500" step="100" />
+          </label>
+        </div>
+        <div class="kamar">
+          <p>
+            Kamar
+            <span class="ukur">
+              <button type="button" data-ukur="0" data-ubah="-1" aria-label="Kurangi panjang">
+                −
+              </button>
+              <output id="panjang"></output>
+              <button type="button" data-ukur="0" data-ubah="1" aria-label="Tambah panjang">
+                +
+              </button>
+            </span>
+            ×
+            <span class="ukur">
+              <button type="button" data-ukur="1" data-ubah="-1" aria-label="Kurangi lebar">
+                −
+              </button>
+              <output id="lebar"></output>
+              <button type="button" data-ukur="1" data-ubah="1" aria-label="Tambah lebar">+</button>
+            </span>
+            meter <b id="butuh" role="status"></b>
+          </p>
+        </div>
+        <dl></dl>
+        <button type="button" id="salin">Salin tautan</button>
+      </article>
+    </dialog>
+  </body>
+</html>

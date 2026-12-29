@@ -1,0 +1,223 @@
+/* Warna, huruf, dan dasar halaman. Warnanya datang dari cat dinding (--cat) dan raknya (--rak). */
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@property --cat {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff9fb8;
+}
+
+@property --rak {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8a2b6b;
+}
+
+/* Seberapa menyala tokonya, 0 sampai 1. Nama di kepala halaman menebal mengikutinya. */
+@property --nyala {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Didaftarkan supaya JavaScript membacanya dalam piksel. */
+@property --ruang {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 260px;
+}
+
+@property --papan {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 58px;
+}
+
+:root {
+  --cat: #ff9fb8;
+  --rak: #8a2b6b;
+  --tinta: #17121f;
+  --lampu: #ffd84a;
+  --tulisan: #fff;
+  --redup: rgb(255 255 255 / 0.87);
+  --garis: rgb(255 255 255 / 0.2);
+  --lapis: rgb(255 255 255 / 0.1);
+  --papan-warna: var(--rak);
+  --pegas: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  transition:
+    --cat 0.7s,
+    --rak 0.7s;
+  color-scheme: dark;
+}
+
+[data-suasana="siang"] {
+  --tulisan: var(--tinta);
+  --redup: rgb(23 18 31 / 0.74);
+  --garis: rgb(23 18 31 / 0.22);
+  --lapis: rgb(23 18 31 / 0.08);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--papan-warna);
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-suasana="siang"] {
+  background: var(--cat);
+}
+
+/* Yang sedang difokuskan jangan sampai tertutup meja saring. */
+html {
+  scroll-padding: 12px 0 140px;
+}
+
+body {
+  margin: 0;
+  color: var(--tulisan);
+  font:
+    500 1rem/1.4 "Mona Sans",
+    system-ui,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p,
+ol,
+ul,
+dl,
+dd,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Dua warna, supaya terlihat di dinding warna apa pun, siang dan malam. */
+:focus-visible {
+  outline: 3px solid var(--tinta) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff !important;
+}
+
+.lewati {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--lampu);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.lewati:not(:focus) {
+  translate: 0 -200%;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ikon {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.utama {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--lampu);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.tanpa-js {
+  padding: 40px 24px;
+}

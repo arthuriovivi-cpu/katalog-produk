@@ -1,0 +1,336 @@
+/* Dinding dan rak. Cahayanya dilukis di kanvas, papan raknya CSS supaya tepinya tajam. */
+
+#toko {
+  --kolom: 6;
+  --papan: 58px;
+  --atas: 144px; /* kepala halaman dan rel pertama */
+  --bawah: 126px; /* meja saring */
+  --sisa: calc(100vh - var(--atas) - var(--bawah));
+  --ruang: clamp(168px, min(18.7vw, var(--sisa) / 2 - var(--papan)), 340px);
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 158px;
+  overflow: hidden;
+}
+
+#tembok {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  position: relative;
+}
+
+#rak {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--kolom), 1fr);
+  justify-content: center;
+  background: repeating-linear-gradient(
+    transparent 0 var(--ruang),
+    var(--papan-warna) var(--ruang) calc(var(--ruang) + var(--papan))
+  );
+}
+
+#rak::before {
+  /* rel tempat lampu gantung, di atas baris pertama */
+  content: "";
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 6px;
+  background: var(--papan-warna);
+}
+
+.lampu {
+  height: calc(var(--ruang) + var(--papan));
+  touch-action: pan-y;
+}
+
+.lampu .isi {
+  position: relative;
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  transform-origin: 50% var(--ruang);
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.lampu .isi:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 6px #fff !important;
+}
+
+.badan {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  inset: var(--ruang) 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0 6px;
+  font-size: 0.9375rem;
+  line-height: 1.28;
+  text-align: center;
+}
+
+.label b {
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label .harga {
+  color: var(--redup);
+}
+
+.label > * {
+  transition: opacity 0.2s;
+}
+
+.mati .label > * {
+  opacity: 0.4;
+}
+
+/* Siang hari lampu padam nyaris tidak beda, jadi warnanya ikut memudar. */
+.badan {
+  transition: opacity 0.2s;
+}
+
+[data-suasana="siang"] .mati .badan {
+  opacity: 0.32;
+}
+
+.lampu .isi:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.baru {
+  animation: datang 0.3s both;
+}
+
+@keyframes datang {
+  from {
+    opacity: 0;
+  }
+}
+
+.pergi {
+  position: absolute;
+  pointer-events: none;
+  animation: hilang 0.32s both;
+}
+
+@keyframes hilang {
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- Tidak ada yang cocok: semua padam ---- */
+
+#kosong {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 760px;
+  padding: 22px 36px 34px;
+}
+
+#kosong h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+#kosong ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#kosong li button {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--lapis);
+  box-shadow: inset 0 0 0 1.5px var(--garis);
+  font-weight: 650;
+}
+
+#kosong small {
+  color: var(--redup);
+  font-size: 0.875rem;
+}
+
+/* Makin sedikit yang cocok, makin besar lampunya. */
+@media (min-width: 1180px) {
+  #toko[data-isi="6"] {
+    --ruang: clamp(200px, min(26vw, var(--sisa) - var(--papan)), 560px);
+  }
+
+  .padam #toko {
+    --ruang: clamp(168px, min(18.7vw, var(--sisa) - var(--papan) - 230px), 340px);
+  }
+
+  #toko[data-isi="4"] {
+    --kolom: 4;
+    --ruang: clamp(200px, min(38vw, var(--sisa) - var(--papan)), 560px);
+  }
+
+  #toko:is([data-isi="3"], [data-isi="2"], [data-isi="1"]) #rak {
+    grid-template-columns: repeat(var(--isi), minmax(0, 460px));
+  }
+
+  #toko:is([data-isi="3"], [data-isi="2"], [data-isi="1"]) {
+    --ruang: clamp(200px, min(46vw, var(--sisa) - var(--papan)), 560px);
+  }
+
+  #toko[data-isi="1"] {
+    --isi: 1;
+  }
+
+  #toko[data-isi="2"] {
+    --isi: 2;
+  }
+
+  #toko[data-isi="3"] {
+    --isi: 3;
+  }
+
+  @media (max-height: 840px) {
+    #toko {
+      --atas: 119px;
+      --papan: 52px;
+    }
+  }
+}
+
+/* ---- Keterangan di bawah raknya ---- */
+
+#jujur {
+  position: absolute;
+  right: 36px;
+  bottom: 124px;
+  left: 36px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1179px) {
+  #jujur {
+    position: relative;
+    inset: auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 1179px) {
+  #toko {
+    --kolom: 4;
+    --ruang: clamp(200px, 28vw, 340px);
+  }
+}
+
+@media (max-width: 799px) {
+  #toko {
+    --kolom: 3;
+    --papan: 56px;
+    --ruang: clamp(190px, 38vw, 300px);
+  }
+
+  /* Selama laci terbuka selalu ada ruang gulir, supaya baris lampu pertama terlihat di atasnya. */
+  body:has(#meja.buka) #toko {
+    min-height: calc(100vh + 250px);
+  }
+}
+
+@media (max-width: 559px) {
+  #toko {
+    --kolom: 2;
+    --ruang: clamp(180px, 57vw, 300px);
+    padding-bottom: calc(106px + env(safe-area-inset-bottom));
+  }
+
+  #toko:is([data-isi="1"], [data-isi="2"]) {
+    --kolom: 1;
+    --ruang: clamp(180px, 78vw, 340px);
+  }
+}
+
+/* ---- Tanpa WebGL: gambar yang sudah jadi, cahayanya cukup gradien ---- */
+
+.tanpa-webgl #tembok,
+.tanpa-webgl .panggung canvas {
+  display: none;
+}
+
+.tanpa-webgl :is(#toko, .panggung) {
+  background: color-mix(in oklab, var(--cat) 58%, var(--rak));
+}
+
+.tanpa-webgl[data-suasana="siang"] :is(#toko, .panggung) {
+  background: color-mix(in oklab, var(--cat) 86%, #fff);
+}
+
+.tanpa-webgl :is(.lampu .isi, .panggung)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--papan);
+  background: radial-gradient(
+    closest-side at 50% 52%,
+    color-mix(in oklab, var(--cat) 50%, #fff),
+    transparent
+  );
+  opacity: 0.75;
+  transition: opacity 0.25s;
+}
+
+.tanpa-webgl .mati .isi::before {
+  opacity: 0;
+}
+
+.tanpa-webgl .badan {
+  transition: filter 0.25s;
+}
+
+.tanpa-webgl .mati .badan {
+  filter: brightness(0.42) saturate(0.8);
+}
+
+.tanpa-webgl .foto {
+  position: absolute;
+  bottom: calc(var(--bibir, 40px) - 4%);
+  left: 50%;
+  display: block;
+  height: 100%;
+  translate: -50% 0;
+}
+
+.tanpa-webgl .coba {
+  display: none;
+}
