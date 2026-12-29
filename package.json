@@ -1,0 +1,10 @@
+{
+  "name": "katalog-produk",
+  "version": "1.0.0",
+  "description": "Byar: katalog lampu yang filternya bekerja seperti sakelar.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
